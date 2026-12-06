@@ -4,43 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Śrī Rudram Namakam</title>
-<meta name="description" content="Śrī Rudram Namakam in Tamil, every word lighting up as it is chanted, force-aligned to the recitation.">
+<meta name="description" content="Śrī Rudram Namakam in Tamil, Devanāgarī or Roman, every word lighting up as it is chanted.">
 <meta name="theme-color" content="#7B1341">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' x='50' font-size='78' text-anchor='middle'%3E%F0%9F%94%B1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400&family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500&family=Tiro+Devanagari+Sanskrit&family=Gentium+Book+Plus:ital@0;1&family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
-  /* Tamil carries Vedic svara marks from the Devanagari block, so the stack
-     needs a Devanagari face behind the Tamil one to place them. */
-  .ta {
-    font-family: "Noto Serif Tamil", "Noto Serif Devanagari", "Nirmala UI", serif;
-    font-size: calc(1.42rem * var(--fs));
-    line-height: 2.25;
-    letter-spacing: .005em;
-  }
+  /* One reading face per script. */
+  body[data-script="ta"] .body { font-family: "Noto Serif Tamil", serif; line-height: 2.15; }
+  body[data-script="dv"] .body { font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", serif; line-height: 2.1; }
+  body[data-script="ia"] .body { font-family: "Gentium Book Plus", Georgia, serif; line-height: 1.95; }
+  .body { font-size: calc(1.4rem * var(--fs)); }
   .rline { grid-template-columns: 1fr; }
-  .w { cursor: pointer; border-radius: 5px; padding: 0 .06em; transition: background .12s linear, color .12s linear; }
-  .w.punct { cursor: default; opacity: .45; }
-  /* the word being chanted right now */
-  .w.lit {
-    background: var(--marigold);
-    color: #3A0F29;
-    box-shadow: 0 0 0 3px var(--marigold);
+
+  /* Vedic svara marks, drawn rather than typeset. The marks live in the
+     Devanagari block, so a Tamil or Roman font has no glyph and prints a blank
+     box; the engine lifts each mark onto its grapheme and CSS strokes it. */
+  .g { position: relative; }
+  .g.sv-dn { box-shadow: inset 0 -0.085em 0 0 currentColor; }
+  .g.sv-up::after, .g.sv-up2::after, .g.sv-up2::before {
+    content: ""; position: absolute; bottom: 1.02em;
+    width: .075em; height: .3em; background: currentColor; border-radius: .04em;
   }
+  .g.sv-up::after  { left: 50%; transform: translateX(-50%); }
+  .g.sv-up2::after { left: 50%; transform: translateX(.06em); }
+  .g.sv-up2::before{ left: 50%; transform: translateX(-.19em); }
+
+  .w { cursor: pointer; border-radius: 5px; padding: .04em .1em; transition: background .1s linear, color .1s linear; }
+  .w.punct { cursor: default; opacity: .4; }
+  .w.lit { background: var(--marigold); color: #3A0F29; }
   [data-theme="night"] .w.lit { color: #26060F; }
-  .line.on .ta { color: var(--ink); }
-  .sec-head h2 { font-family: "Noto Serif Tamil", serif; }
-  .now-ta { font-family: "Noto Serif Tamil", "Noto Serif Devanagari", serif; font-size: .98rem;
-            color: var(--magenta-d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-  [data-theme="night"] .now-ta { color: var(--gold); }
+
+  #scriptPick { display: flex; gap: 4px; }
+  #scriptPick .tool { font-size: .78rem; padding: 7px 11px; }
+  .now-line { font-size: .95rem; color: var(--magenta-d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  [data-theme="night"] .now-line { color: var(--gold); }
+  body[data-script="ta"] .now-line { font-family: "Noto Serif Tamil", serif; }
+  body[data-script="dv"] .now-line { font-family: "Tiro Devanagari Sanskrit", serif; }
   .note { max-width: 62ch; margin: 0 auto 14px; font-size: .86rem; line-height: 1.65; color: var(--ink-faint); }
-  .backlink { font-size: .78rem; color: var(--ink-faint); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .backlink { color: var(--ink-faint); text-decoration: none; border-bottom: 1px dotted var(--line); }
   .backlink:hover { color: var(--ink); }
+  @media (max-width: 760px) { #scriptPick .tool { padding: 8px 9px; font-size: .74rem; } }
 </style>
 </head>
-<body>
+<body data-script="ta">
 
 <a class="skip" href="#text">Skip to the text</a>
 <div class="torana" id="torana" aria-hidden="true"></div>
@@ -49,11 +58,12 @@
   <div class="brand">
     <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
     <span class="brand-text">
-      <b>ஶ்ரீ ருத்³ரம் நமகம்</b>
+      <b id="title">ஶ்ரீ ருத்³ரம் நமகம்</b>
       <i>Śrī Rudram Namakam</i>
     </span>
   </div>
   <div class="tools">
+    <span id="scriptPick" role="group" aria-label="Script"></span>
     <a class="tool wide-only" href="index.html">← All texts</a>
     <button class="tool" id="btnHelp" title="Settings and shortcuts" aria-label="Settings">
       <span aria-hidden="true">⚙</span><span class="lbl">Settings</span>
@@ -66,8 +76,8 @@
   <div class="hero-copy">
     <p class="hero-eyebrow">ஓம் நமோ ப⁴க³வதே ருத்³ராய</p>
     <h1>Śrī Rudram<br><span>Namakam</span></h1>
-    <p class="hero-sub">The eleven anuvākas of the Kṛṣṇa Yajurveda, in Tamil, with every
-       word lighting up at the moment it is chanted.</p>
+    <p class="hero-sub">The eleven anuvākas of the Kṛṣṇa Yajurveda, in Tamil, Devanāgarī or
+       Roman, with every word lighting up at the moment it is chanted.</p>
     <div class="hero-actions">
       <button class="cta" id="btnBegin"><span class="cta-icon" aria-hidden="true">▶</span> Begin the recitation</button>
       <button class="ghost" id="btnRead">Just read the text</button>
@@ -80,17 +90,12 @@
 <main id="text" class="text"></main>
 
 <footer class="foot">
-  <p class="foot-om">ஓம் ஶாந்தி: ஶாந்தி: ஶாந்தி:</p>
+  <p class="foot-om">ॐ शान्तिः शान्तिः शान्तिः</p>
+  <p class="note" id="footNote"></p>
   <p class="note">
-    The Tamil text follows the Vaidika Vignanam edition, with the Vedic svara marks
-    and the superscript digits Tamil uses for Sanskrit voiced and aspirated
-    consonants kept as they appear there.
-  </p>
-  <p class="note">
-    Each word is timed by forced alignment against the recitation rather than
-    estimated, so the highlight follows the voice word by word. The recording also
-    contains the opening invocations and the whole Chamakam; only the Namakam is on
-    this page, and playback begins where it begins, two minutes in.
+    Tamil follows the Vaidika Vignanam edition. Devanāgarī and Roman are transliterated
+    from it, and the Vedic svara marks are carried through all three: the stroke above is
+    udātta, the line beneath is anudātta.
   </p>
   <p class="foot-small"><a class="backlink" href="index.html">← All texts</a></p>
 </footer>
@@ -109,7 +114,7 @@
       <button class="pbtn" id="btnNext" title="Next line (→)" aria-label="Next line">⏭</button>
       <span class="time"><b id="tNow">0:00</b><i>/</i><span id="tAll">0:00</span></span>
     </div>
-    <div class="pg pg-mid" aria-live="polite"><span class="now-ta" id="nowTa"></span></div>
+    <div class="pg pg-mid" aria-live="polite"><span class="now-line" id="nowLine"></span></div>
     <div class="pg pg-right">
       <button class="pbtn wide" id="btnLoop" aria-pressed="false" title="Repeat this line (l)"><span aria-hidden="true">↻</span><span class="lbl">Repeat</span></button>
       <button class="pbtn wide" id="btnFollow" aria-pressed="true" title="Follow the voice (f)"><span aria-hidden="true">⇕</span><span class="lbl">Follow</span></button>
@@ -135,7 +140,7 @@
     <button class="sheet-x" id="btnCloseSheet" aria-label="Close">✕</button>
     <h2>Reciting along</h2>
     <p class="sheet-lead">Press play and each word lights up as it is chanted. Tap any line to
-       send the recording there.</p>
+       send the recording there, and use − / + beside the clock if the text runs ahead of the voice.</p>
     <section class="set">
       <h3>Reading</h3>
       <div class="set-row"><span class="set-label">Text size</span>
@@ -152,6 +157,7 @@
       <dl class="keys">
         <dt>Space</dt><dd>Play or pause</dd>
         <dt>← →</dt><dd>Previous or next line</dd>
+        <dt>S</dt><dd>Switch script</dd>
         <dt>L</dt><dd>Repeat the current line</dd>
         <dt>F</dt><dd>Follow the voice</dd>
         <dt>, .</dt><dd>Nudge the text against the voice</dd>
@@ -163,6 +169,15 @@
 
 <script src="assets/data/rudram.js"></script>
 <script src="assets/js/art.js"></script>
-<script src="assets/js/rudram.js"></script>
+<script src="assets/js/engine.js"></script>
+<script>
+  document.getElementById('heroArt').innerHTML = window.GA_ART.heroEmblem();
+  document.getElementById('brandMark').innerHTML = window.GA_ART.mark();
+  document.getElementById('torana').innerHTML = window.GA_ART.torana(window.innerWidth < 620 ? 9 : 17);
+  var app = window.Engine.mount({ data: window.TEXT_RUDRAM });
+  document.getElementById('footNote').textContent = window.TEXT_RUDRAM.note || '';
+  document.getElementById('heroMeta').textContent =
+    '11 anuvākas · ' + app.lines.length + ' lines · ' + app.words.length + ' words timed to the voice';
+</script>
 </body>
 </html>
