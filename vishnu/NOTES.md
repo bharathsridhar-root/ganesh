@@ -82,3 +82,15 @@ then copy `vishnu/tools/*.py` in and run
 checkout. The checkpoint and the two environments are not in the repository;
 `rudram/NOTES.md` records how the checkpoint is repackaged and what each
 environment holds.
+
+## Checking the timings
+
+`tools/vs_verify.py` cuts a few six-second windows out of the MP3 with ffmpeg,
+greedy-decodes each one, and prints it beside the words the timings claim are
+sounding there. Cutting each window separately means an error in the alignment
+cannot cancel itself out, which is the trap an earlier check on the Rudram fell
+into by re-using the same seek that produced the data.
+
+Eight windows across the recording all matched in order. The only differences
+are at the window edges, where a word whose span merely overlaps the cut is
+listed but only partly audible, so `स्मरणमात्रेण` is heard as `मात्रेण`.
