@@ -3,6 +3,7 @@
 import json, re
 from indic_transliteration import sanscript
 from indic_transliteration.sanscript import transliterate as tr
+from vs_tamil import to_tamil
 
 V = json.load(open("vs_verses.json"))
 T = {}
@@ -29,7 +30,8 @@ for si, (lo, hi, en_name, dv_name, sub) in enumerate(SECTIONS):
             ws = []
             for wi, w in enumerate(dw):
                 t = T.get((vi, li, wi))
-                ws.append({"dv": w, "ia": iw[wi] if wi < len(iw) else "",
+                ws.append({"dv": w, "ta": to_tamil(w),
+                           "ia": iw[wi] if wi < len(iw) else "",
                            "t": [round(t[0], 2), round(t[1], 2)] if t else None})
                 nw += 1; nt += 1 if t else 0
             span = [x["t"] for x in ws if x["t"]]
@@ -38,15 +40,19 @@ for si, (lo, hi, en_name, dv_name, sub) in enumerate(SECTIONS):
             if li == len(v["dv"]) - 1 and v["en"]:
                 line["en"] = v["en"]           # the verse's meaning, after its last line
             lines.append(line)
-    out_sections.append({"id": f"s{si}", "label": {"dv": dv_name[:4], "ia": en_name.split()[0][:6]},
-                         "title": {"dv": dv_name, "ia": en_name}, "sub": sub, "lines": lines})
+    ta_name = to_tamil(dv_name)
+    out_sections.append({"id": f"s{si}",
+                         "label": {"ta": ta_name[:4], "dv": dv_name[:4], "ia": en_name.split()[0][:6]},
+                         "title": {"ta": ta_name, "dv": dv_name, "ia": en_name},
+                         "sub": sub, "lines": lines})
 
 doc = {
   "id": "vishnu-sahasranama",
-  "title": {"dv": "विष्णुसहस्रनाम", "ia": "Viṣṇu Sahasranāma"},
+  "title": {"ta": "விஷ்ணுஸஹஸ்ரநாம", "dv": "विष्णुसहस्रनाम", "ia": "Viṣṇu Sahasranāma"},
   "subtitle": "Mahābhārata, Anuśāsana Parva",
   "audio": "vishnu/vishnu-sahasranamam.mp3",
-  "scripts": [{"id": "dv", "name": "देवनागरी", "en": "Devanāgarī"},
+  "scripts": [{"id": "ta", "name": "தமிழ்", "en": "Tamil"},
+              {"id": "dv", "name": "देवनागरी", "en": "Devanāgarī"},
               {"id": "ia", "name": "IAST", "en": "Roman"}],
   "note": ("Chanted by Sooryagayathri, produced by Kuldeep M Pai, from archive.org "
            "under a Public Domain Mark. Text and translation from Swami Krishnananda. "

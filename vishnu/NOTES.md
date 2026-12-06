@@ -37,6 +37,34 @@ Two traps in the Krishnananda PDF, both handled in `tools/vs_extract.py`:
 Words hyphenated across a line break are rejoined keeping the hyphen, since in
 this edition the break almost always falls on a real compound (elephant-faced).
 
+## Tamil
+
+The Tamil is the same Sanskrit in Tamil letters, as the Rudram's is. It is
+transliterated from the Devanāgarī by `tools/vs_tamil.py` rather than taken
+from a Tamil edition, because neither Tamil PDF can be used directly:
+
+* **prapatti.com** has clean Unicode and the right text, but sets it with no
+  spaces between words and extracts in visual order, so its words cannot be
+  lined up with the word timings.
+* **ganeshatemple.org** does have spaces, but its font carries no usable
+  character map and the extraction drops glyphs: விஷ்ணு ஸஹஸ்ரநாம comes out
+  as வ ஸஹ ர னாம.
+* **sanskritdocuments.org** refuses the download with a 403.
+
+Transliterating keeps the one property that matters, that each Tamil word is
+the same word the timing was measured on. `indic_transliteration`'s TAMIL_SUP
+needs four corrections afterwards, all in `vs_tamil.py`: the raised consonant
+marker is written between the consonant and its vowel sign, which breaks the
+cluster so the vowel sign renders on its own; anusvāra comes out as ம் with a
+raised two; visarga comes out as ஃ where this site uses a colon; and avagraha
+comes out as (அ). prapatti's own avagraha is U+0CBD, a Kannada letter no Tamil
+font has a glyph for, so it is not copied.
+
+Checked against prapatti by comparing consonants only, which survive its
+visual-order extraction: 90.0% agreement over 8055 letters. The differences are
+almost all invocation lines prapatti carries and Krishnananda does not; of 125
+differing runs, 113 are three letters or shorter.
+
 ## Timings
 
 Forced alignment, the same pipeline as the Rudram:

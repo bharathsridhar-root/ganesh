@@ -1,18 +1,19 @@
 <!doctype html>
-<html lang="sa" data-theme="day">
+<html lang="ta" data-theme="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Viṣṇu Sahasranāma</title>
-<meta name="description" content="The thousand names of Viṣṇu in Devanāgarī or Roman, every word lighting up as it is chanted.">
+<meta name="description" content="The thousand names of Viṣṇu in Tamil, Devanāgarī or Roman, every word lighting up as it is chanted.">
 <meta name="theme-color" content="#7B1341">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' x='50' font-size='78' text-anchor='middle'%3E%F0%9F%AA%B7%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Gentium+Book+Plus:ital@0;1&family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500&family=Tiro+Devanagari+Sanskrit&family=Gentium+Book+Plus:ital@0;1&family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
   /* One reading face per script. */
+  body[data-script="ta"] .body { font-family: "Noto Serif Tamil", "Tiro Devanagari Sanskrit", serif; line-height: 2.15; }
   body[data-script="dv"] .body { font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", serif; line-height: 2.1; }
   body[data-script="ia"] .body { font-family: "Gentium Book Plus", Georgia, serif; line-height: 1.95; }
   /* A single sandhi-joined word can be wider than a phone, so let one break
@@ -43,6 +44,7 @@
   #scriptPick .tool { font-size: .78rem; padding: 7px 11px; }
   .now-line { font-size: .95rem; color: var(--magenta-d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   [data-theme="night"] .now-line { color: var(--gold); }
+  body[data-script="ta"] .now-line { font-family: "Noto Serif Tamil", "Tiro Devanagari Sanskrit", serif; }
   body[data-script="dv"] .now-line { font-family: "Tiro Devanagari Sanskrit", serif; }
   .meaning { max-width: 760px; margin: 0 auto 18px; padding: 15px 20px;
              border-radius: 14px; background: var(--active); border: 1px solid var(--line-soft); }
@@ -56,7 +58,7 @@
   @media (max-width: 760px) { #scriptPick .tool { padding: 8px 9px; font-size: .74rem; } }
 </style>
 </head>
-<body data-script="dv">
+<body data-script="ta">
 
 <a class="skip" href="#text">Skip to the text</a>
 <div class="torana" id="torana" aria-hidden="true"></div>
@@ -65,7 +67,7 @@
   <div class="brand">
     <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
     <span class="brand-text">
-      <b id="title">विष्णुसहस्रनाम</b>
+      <b id="title">விஷ்ணுஸஹஸ்ரநாம</b>
       <i>Viṣṇu Sahasranāma</i>
     </span>
   </div>
@@ -85,7 +87,8 @@
     <p class="hero-eyebrow">ॐ नमो भगवते वासुदेवाय</p>
     <h1>Viṣṇu<br><span>Sahasranāma</span></h1>
     <p class="hero-sub">The thousand names of Viṣṇu, from the Anuśāsana Parva of the
-       Mahābhārata, with every word lighting up at the moment it is chanted.</p>
+       Mahābhārata, in Tamil, Devanāgarī or Roman, with every word lighting up at
+       the moment it is chanted.</p>
     <div class="hero-actions">
       <button class="cta" id="btnBegin"><span class="cta-icon" aria-hidden="true">▶</span> Begin the recitation</button>
       <button class="ghost" id="btnRead">Just read the text</button>
@@ -108,6 +111,12 @@
     The recitation is by Sooryagayathri, produced by Kuldeep M Pai, taken from the
     Internet Archive under a Public Domain Mark. Each word was placed against her voice
     by forced alignment, then pulled onto the nearest onset of speech.
+  </p>
+  <p class="note">
+    The Tamil is the same Sanskrit in Tamil letters, transliterated from the Devanāgarī
+    so that every word still lines up with the voice, and checked letter by letter
+    against the prapatti.com edition. A raised digit marks the second, third and fourth
+    consonant of a series, as Tamil-script Sanskrit always has.
   </p>
   <p class="foot-small"><a class="backlink" href="index.html">← All texts</a></p>
 </footer>
