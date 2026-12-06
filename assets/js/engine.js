@@ -89,6 +89,7 @@
     var active = -1, lit = -1, script = scripts[0].id;
     var follow = true, loopLine = false, userScrolled = false, autoUntil = 0, offset = 0, fs = 1;
 
+    var AUDIO_ERA = 'cbr-2026-12';
     var PREF = {
       get: function (k, d) { try { var v = localStorage.getItem(KEY + k); return v === null ? d : v; } catch (e) { return d; } },
       set: function (k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
@@ -408,6 +409,15 @@
     var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     setTheme(PREF.get('theme', dark ? 'night' : 'day'));
     setFs(parseFloat(PREF.get('fs', '1')) || 1);
+    /* The Rudram audio was once a VBR file, in which browsers place a seek by
+       estimating from the byte position and land up to three seconds off. Anyone
+       who compensated with the nudge has that value saved, and it would now push
+       them the same distance the other way, so a saved offset from before the
+       audio was re-encoded is dropped once. */
+    if (PREF.get('offsetFor', '') !== AUDIO_ERA) {
+      PREF.set('offset', '0');
+      PREF.set('offsetFor', AUDIO_ERA);
+    }
     setOffset(parseFloat(PREF.get('offset', '0')) || 0);
     audio.src = D.audio;
     $('player').hidden = false;

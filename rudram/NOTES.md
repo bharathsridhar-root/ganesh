@@ -71,3 +71,30 @@ Two compatibility fixes are needed, both established:
 Tamil maps to Devanagari for the model and back again by character position,
 using `indic_transliteration`, which is what Vagbodhini does for the same
 reason.
+
+## Why the Rudram needed a +3 s nudge, and why it no longer does
+
+The timings were right all along. The audio was a variable bitrate MP3, and a
+browser asked to seek in a VBR file estimates the byte position from the time,
+which lands in the wrong frame. The clock the page reads therefore ran ahead of
+the sound coming out of the speakers.
+
+Measured by capturing the playing audio through Web Audio and correlating its
+envelope against what ffmpeg reads from the same file at the same moment:
+
+| seek to | audio actually playing | error |
+|---|---|---|
+| 200 s | 197.10 s | -2.90 s |
+| 700 s | 698.18 s | -1.82 s |
+| 1200 s | 1199.34 s | -0.66 s |
+
+So a fixed +3 s nudge was about right at the start of the recitation and about
+2.3 s too much by the end, which is why it never quite settled.
+
+Re-encoding to 128 kbit/s constant bitrate makes the time-to-byte mapping linear
+and the seek exact. The same measurement afterwards: -0.00 s, +0.02 s, +0.06 s,
+which is a couple of MP3 frames. The Viṣṇu recording was already constant
+bitrate and measured 0.00 s throughout, which is what pointed at the cause.
+
+Anyone who had saved the +3 s nudge would now be three seconds late, so the
+engine drops a saved offset once when the audio era changes (`AUDIO_ERA`).
