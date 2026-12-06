@@ -1,6 +1,14 @@
-# Gaṇapati Atharvaśīrṣa — recite along
+# Recite along
 
-An interactive page for the **Gaṇapati Atharvaśīrṣa** (the Gaṇapati Upaniṣad).
+Two recitations, each with its text moving in step with the voice.
+
+- **`ganesha.html`** — the **Gaṇapati Atharvaśīrṣa** in Sanskrit, timed line by
+  line from taps, with the meaning of every word. In the voice of Umajayanthi.
+- **`rudram.html`** — the **Śrī Rudram Namakam** in Tamil with its Vedic svara
+  marks, timed **word by word** by CTC forced alignment. See `rudram/NOTES.md`.
+- **`index.html`** — the chooser.
+
+## The Gaṇapati page
 Umajayanthi's recitation plays; the Sanskrit lights up line by line on the left and
 scrolls itself, with the English meaning alongside on the right. Tap any Sanskrit
 word to see what it means.

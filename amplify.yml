@@ -13,12 +13,16 @@ frontend:
     build:
       commands:
         - node tools/validate.mjs
+        - node -e "require('./assets/data/rudram.js')"
   artifacts:
     baseDirectory: /
     files:
       - index.html
+      - ganesha.html
+      - rudram.html
       - assets/**/*
       - '*.mp3'
+      - rudram/*.mp3
   cache:
     paths: []
 customHeaders:

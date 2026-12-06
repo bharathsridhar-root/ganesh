@@ -1,200 +1,103 @@
 <!doctype html>
-<html lang="sa" data-theme="day">
+<html lang="en" data-theme="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gaṇapati Atharvaśīrṣa</title>
-<meta name="description" content="The Gaṇapati Atharvaśīrṣa with Sanskrit, phonetics and English meaning, scrolling in time with Umajayanthi's recitation.">
+<title>Recite Along</title>
+<meta name="description" content="Sanskrit texts that scroll in time with a recorded recitation.">
 <meta name="theme-color" content="#7B1341">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' x='50' font-size='78' text-anchor='middle'%3E%F0%9F%95%89%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' x='50' font-size='78' text-anchor='middle'%3E%F0%9F%AA%94%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Noto+Serif+Tamil:wght@400;500&family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .pick { max-width: 980px; margin: 0 auto; padding: clamp(26px,5vw,52px) clamp(16px,4vw,30px) 70px; }
+  .pick-head { text-align: center; margin-bottom: clamp(26px,4vw,44px); }
+  .pick-head h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.1rem,6vw,3.2rem);
+                  margin: 0 0 10px; color: var(--magenta-d); }
+  [data-theme="night"] .pick-head h1 { color: var(--gold); }
+  .pick-head p { margin: 0 auto; max-width: 52ch; font-size: 1.02rem; line-height: 1.6; color: var(--ink-soft); }
+  .cards { display: grid; gap: clamp(14px,2.5vw,22px); grid-template-columns: 1fr; }
+  @media (min-width: 740px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit;
+          padding: clamp(20px,3vw,28px); border-radius: 20px; background: var(--paper);
+          border: 1px solid var(--line-soft); box-shadow: var(--shadow);
+          transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .card:hover { transform: translateY(-3px); border-color: var(--glow); box-shadow: 0 16px 44px -18px var(--glow); }
+  .card-art { width: 108px; align-self: center; }
+  .card h2 { margin: 0; font-size: 1.5rem; font-weight: 400; color: var(--magenta-d); }
+  [data-theme="night"] .card h2 { color: var(--gold); }
+  .card h2.dv { font-family: "Tiro Devanagari Sanskrit", serif; }
+  .card h2.ta { font-family: "Noto Serif Tamil", serif; font-size: 1.35rem; }
+  .card .en { font-family: var(--display); font-size: .78rem; letter-spacing: .12em;
+              text-transform: uppercase; color: var(--ink-faint); }
+  .card p { margin: 0; font-size: .93rem; line-height: 1.6; color: var(--ink-soft); }
+  .card .facts { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line);
+                 font-size: .8rem; color: var(--ink-faint); }
+  .go { font-size: .86rem; font-weight: 600; color: var(--saffron); }
+</style>
 </head>
 <body>
 
-<a class="skip" href="#text">Skip to the text</a>
-
-<!-- ===================== festive garland across the top ===================== -->
 <div class="torana" id="torana" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
-    <span class="brand-text">
-      <b>श्रीगणपत्यथर्वशीर्षम्</b>
-      <i>Gaṇapati Atharvaśīrṣa</i>
-    </span>
-  </div>
-  <div class="tools">
-    <button class="tool wide-only" id="btnPhon" aria-pressed="false" title="Show the phonetic reading (p)">
-      <span aria-hidden="true">अ→a</span><span class="lbl">Phonetics</span>
-    </button>
-    <button class="tool wide-only" id="btnEng" aria-pressed="true" title="Show or hide the English meaning (e)">
-      <span aria-hidden="true">EN</span><span class="lbl">Meaning</span>
-    </button>
-    <span class="tool-group wide-only" role="group" aria-label="Text size">
-      <button class="tool sq" id="btnSmaller" title="Smaller text (−)">−</button>
-      <button class="tool sq" id="btnBigger" title="Larger text (+)">+</button>
-    </span>
-    <button class="tool sq wide-only" id="btnTheme" title="Day or evening colours (t)" aria-label="Switch to evening colours">◐</button>
-    <button class="tool" id="btnHelp" title="Settings and shortcuts (?)" aria-label="Settings">
-      <span aria-hidden="true">⚙</span><span class="lbl">Settings</span>
-    </button>
+    <span class="brand-text"><b>Recite Along</b><i>Sanskrit, in time with the voice</i></span>
   </div>
 </header>
 
-<!-- ============================== hero ============================== -->
-<section class="hero" id="hero">
-  <div class="hero-art" id="heroArt" aria-hidden="true"></div>
-  <div class="hero-copy">
-    <p class="hero-eyebrow">ॐ गं गणपतये नमः</p>
-    <h1>Gaṇapati<br><span>Atharvaśīrṣa</span></h1>
-    <p class="hero-sub">The Upaniṣad of Gaṇeśa, in Sanskrit, with the meaning of every
-       word. Twelve verses, exactly as Umajayanthi recites them.</p>
-    <p class="hero-credit" id="heroCredit">In the voice of <b>Umajayanthi</b></p>
-    <div class="hero-actions">
-      <button class="cta" id="btnBegin">
-        <span class="cta-icon" aria-hidden="true">▶</span> Begin the recitation
-      </button>
-      <button class="ghost" id="btnRead">Just read the text</button>
-    </div>
-    <p class="hero-meta" id="heroMeta">5 min 48 s · 17 verses · 110 lines</p>
+<main class="pick">
+  <div class="pick-head">
+    <h1>Recite along</h1>
+    <p>Two recitations, each with its text moving in step with the voice, so you can
+       follow and chant without losing your place.</p>
   </div>
-  <div class="scroll-hint" aria-hidden="true"><span></span></div>
-</section>
 
-<!-- ========================= verse quick-jump ========================= -->
-<nav class="rail" id="rail" aria-label="Jump to a verse"></nav>
+  <div class="cards">
+    <a class="card" href="ganesha.html">
+      <span class="card-art" id="artA" aria-hidden="true"></span>
+      <span class="en">Gaṇapati Atharvaśīrṣa</span>
+      <h2 class="dv">श्रीगणपत्यथर्वशीर्षम्</h2>
+      <p>The Upaniṣad of Gaṇeśa, in Sanskrit, with the meaning of every word.
+         In the voice of Umajayanthi.</p>
+      <span class="facts">12 verses · 73 lines · 5 min 49 s · line by line</span>
+      <span class="go">Open →</span>
+    </a>
 
-<!-- ============================== the text ============================== -->
-<main id="text" class="text"></main>
+    <a class="card" href="rudram.html">
+      <span class="card-art" id="artB" aria-hidden="true"></span>
+      <span class="en">Śrī Rudram Namakam</span>
+      <h2 class="ta">ஶ்ரீ ருத்³ரம் நமகம்</h2>
+      <p>The eleven anuvākas of the Kṛṣṇa Yajurveda, in Tamil with its Vedic svara
+         marks, every word lighting up as it is chanted.</p>
+      <span class="facts">11 anuvākas · 288 lines · 1164 words timed · word by word</span>
+      <span class="go">Open →</span>
+    </a>
+  </div>
+</main>
 
 <footer class="foot">
   <div class="foot-art" id="footArt" aria-hidden="true"></div>
   <p class="foot-om">ॐ शान्तिः शान्तिः शान्तिः</p>
-  <p class="foot-note">
-    The text here is what the recording contains: the twelve verses of the Upaniṣad.
-    The opening Śānti Pāṭha and the closing Phalaśruti are not recited on this
-    recording, so they are not shown. Word-by-word meanings are offered as a study
-    aid. Where a phrase can be read more than one way, the note gives the reading
-    that fits the verse.
-  </p>
-  <p class="foot-small">Made with love, for Umajayanthi&rsquo;s recitation.</p>
 </footer>
 
-<!-- ============================== player ============================== -->
-<div class="player" id="player" hidden>
-  <audio id="audio" preload="metadata"></audio>
-
-  <div class="seek" id="seek" role="slider" tabindex="0"
-       aria-label="Seek through the recitation" aria-valuemin="0" aria-valuenow="0">
-    <div class="seek-track"><div class="seek-fill" id="seekFill"></div></div>
-    <div class="seek-marks" id="seekMarks" aria-hidden="true"></div>
-    <div class="seek-head" id="seekHead" aria-hidden="true"></div>
-  </div>
-
-  <div class="player-row">
-    <div class="pg pg-left">
-      <button class="pbtn" id="btnPrev" title="Previous line (←)" aria-label="Previous line">⏮</button>
-      <button class="pbtn play" id="btnPlay" title="Play or pause (space)" aria-label="Play">▶</button>
-      <button class="pbtn" id="btnNext" title="Next line (→)" aria-label="Next line">⏭</button>
-      <span class="time"><b id="tNow">0:00</b><i>/</i><span id="tAll">5:48</span></span>
-    </div>
-
-    <div class="pg pg-mid" id="nowLine" aria-live="polite">
-      <span class="now-dev" id="nowDev"></span>
-      <span class="now-en" id="nowEn"></span>
-    </div>
-
-    <div class="pg pg-right">
-      <button class="pbtn wide" id="btnLoop" aria-pressed="false" title="Repeat this line until you have it (l)">
-        <span aria-hidden="true">↻</span><span class="lbl">Repeat line</span>
-      </button>
-      <button class="pbtn wide" id="btnFollow" aria-pressed="true" title="Let the page scroll with the voice (f)">
-        <span aria-hidden="true">⇕</span><span class="lbl">Follow</span>
-      </button>
-      <span class="nudge" role="group" aria-label="Sync offset">
-        <button class="pbtn sm" id="btnEarlier" title="Words appear too late, shift the text earlier (,)">−</button>
-        <button class="pbtn sm val" id="btnOffset" title="Sync offset, click to reset">0.0s</button>
-        <button class="pbtn sm" id="btnLater" title="Words appear too early, shift the text later (.)">+</button>
-      </span>
-      <label class="rate">
-        <span class="sr">Speed</span>
-        <select id="rate">
-          <option value="0.7">0.7×</option>
-          <option value="0.85">0.85×</option>
-          <option value="1" selected>1×</option>
-          <option value="1.15">1.15×</option>
-          <option value="1.3">1.3×</option>
-        </select>
-      </label>
-    </div>
-  </div>
-</div>
-
-<button class="resume" id="btnResume" hidden>↓ Back to the voice</button>
-
-<!-- word meaning popover -->
-<div class="gloss" id="gloss" role="dialog" aria-label="Word meaning" hidden>
-  <div class="gloss-dev" id="glossDev"></div>
-  <div class="gloss-phon" id="glossPhon"></div>
-  <div class="gloss-mean" id="glossMean"></div>
-</div>
-
-<!-- settings and shortcuts -->
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Settings and shortcuts">
-    <button class="sheet-x" id="btnCloseSheet" aria-label="Close">✕</button>
-    <h2>Reciting along</h2>
-    <p class="sheet-lead">Press play and the line being chanted lights up and scrolls itself.
-       Tap any line to send the recording there. Tap a Sanskrit word for its meaning.</p>
-
-    <section class="set">
-      <h3>Reading</h3>
-      <div class="set-row">
-        <span class="set-label">Phonetic reading</span>
-        <button class="tool twin" id="sPhon" aria-pressed="false">Off</button>
-      </div>
-      <div class="set-row">
-        <span class="set-label">English meaning</span>
-        <button class="tool twin" id="sEng" aria-pressed="true">On</button>
-      </div>
-      <div class="set-row">
-        <span class="set-label">Text size</span>
-        <span class="tool-group">
-          <button class="tool sq" id="sSmaller" aria-label="Smaller text">−</button>
-          <b class="set-val" id="sFs">100%</b>
-          <button class="tool sq" id="sBigger" aria-label="Larger text">+</button>
-        </span>
-      </div>
-      <div class="set-row">
-        <span class="set-label">Colours</span>
-        <button class="tool" id="sTheme">Daytime</button>
-      </div>
-    </section>
-
-    <section class="set keys-section">
-      <h3>Keys</h3>
-      <dl class="keys">
-        <dt>Space</dt><dd>Play or pause</dd>
-        <dt>← →</dt><dd>Previous or next line</dd>
-        <dt>L</dt><dd>Repeat the current line</dd>
-        <dt>F</dt><dd>Follow the voice while it scrolls</dd>
-        <dt>, .</dt><dd>Nudge the text earlier or later against the voice</dd>
-        <dt>P</dt><dd>Show the phonetic reading</dd>
-        <dt>E</dt><dd>Show or hide the English meaning</dd>
-        <dt>T</dt><dd>Day or evening colours</dd>
-        <dt>+ −</dt><dd>Text size</dd>
-      </dl>
-    </section>
-  </div>
-</div>
-
-<script src="assets/data/text.js"></script>
-<script src="assets/data/timings.js"></script>
 <script src="assets/js/art.js"></script>
-<script src="assets/js/app.js"></script>
+<script>
+  document.getElementById('brandMark').innerHTML = window.GA_ART.mark();
+  document.getElementById('artA').innerHTML = window.GA_ART.mark();
+  document.getElementById('artB').innerHTML = window.GA_ART.mark();
+  document.getElementById('footArt').innerHTML =
+    window.GA_ART.diya() + window.GA_ART.lotus() + window.GA_ART.diya(true);
+  document.getElementById('torana').innerHTML =
+    window.GA_ART.torana(window.innerWidth < 620 ? 9 : 17);
+  try {
+    var t = localStorage.getItem('ga.theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
 </body>
 </html>
