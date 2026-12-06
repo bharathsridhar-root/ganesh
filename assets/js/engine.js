@@ -105,6 +105,13 @@
         head.appendChild(el('div', 'sec-rule'));
         main.appendChild(head);
 
+        if (sec.en) {
+          var mean = el('div', 'meaning');
+          mean.appendChild(el('h4', null, 'Meaning'));
+          mean.appendChild(el('p', null, sec.en));
+          main.appendChild(mean);
+        }
+
         var card = el('article', 'verse');
         sec.lines.forEach(function (line) {
           var row = el('div', 'line rline');
@@ -147,6 +154,13 @@
       document.body.dataset.script = script;
       var t = D.title || {};
       if ($('title')) $('title').textContent = t[script] || t[scripts[0].id] || '';
+    }
+
+    function setMeaning(on) {
+      document.body.classList.toggle('no-meaning', !on);
+      var b = $('btnMeaning');
+      if (b) b.setAttribute('aria-pressed', String(on));
+      PREF.set('meaning', on ? '1' : '0');
     }
 
     function setScript(id) {
@@ -340,6 +354,9 @@
       $('btnEarlier').addEventListener('click', function () { setOffset(offset - 0.1); });
       $('btnLater').addEventListener('click', function () { setOffset(offset + 0.1); });
       $('btnOffset').addEventListener('click', function () { setOffset(0); });
+      if ($('btnMeaning')) $('btnMeaning').addEventListener('click', function () {
+        setMeaning(this.getAttribute('aria-pressed') !== 'true');
+      });
 
       document.addEventListener('keydown', function (e) {
         if (e.target.matches('input, select, textarea')) return;
@@ -351,6 +368,7 @@
         else if (k === 'l') $('btnLoop').click();
         else if (k === 'f') $('btnFollow').click();
         else if (k === 't') $('sTheme').click();
+        else if (k === 'm' && $('btnMeaning')) $('btnMeaning').click();
         else if (k === 's') {                            // cycle script
           var n = scripts.map(function (x) { return x.id; }).indexOf(script);
           setScript(scripts[(n + 1) % scripts.length].id);
@@ -376,6 +394,7 @@
     scriptPicker();
     wire();
     setScript(PREF.get('script', scripts[0].id));
+    setMeaning(PREF.get('meaning', '1') === '1');
     var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     setTheme(PREF.get('theme', dark ? 'night' : 'day'));
     setFs(parseFloat(PREF.get('fs', '1')) || 1);

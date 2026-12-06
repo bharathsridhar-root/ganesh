@@ -16,7 +16,10 @@
   body[data-script="ta"] .body { font-family: "Noto Serif Tamil", serif; line-height: 2.15; }
   body[data-script="dv"] .body { font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", serif; line-height: 2.1; }
   body[data-script="ia"] .body { font-family: "Gentium Book Plus", Georgia, serif; line-height: 1.95; }
-  .body { font-size: calc(1.4rem * var(--fs)); }
+  /* A single sandhi-joined word can be wider than a phone, so let one break
+     rather than push the page sideways. */
+  .body { font-size: calc(1.4rem * var(--fs)); overflow-wrap: anywhere; word-break: break-word; }
+  @media (max-width: 620px) { .body { font-size: calc(1.2rem * var(--fs)); } }
   .rline { grid-template-columns: 1fr; }
 
   /* Vedic svara marks, drawn rather than typeset. The marks live in the
@@ -43,6 +46,12 @@
   [data-theme="night"] .now-line { color: var(--gold); }
   body[data-script="ta"] .now-line { font-family: "Noto Serif Tamil", serif; }
   body[data-script="dv"] .now-line { font-family: "Tiro Devanagari Sanskrit", serif; }
+  .meaning { max-width: 760px; margin: 0 auto 18px; padding: 15px 20px;
+             border-radius: 14px; background: var(--active); border: 1px solid var(--line-soft); }
+  .meaning h4 { margin: 0 0 6px; font-size: .64rem; letter-spacing: .16em; text-transform: uppercase;
+                color: var(--ink-faint); font-weight: 600; }
+  .meaning p { margin: 0; font-size: .92rem; line-height: 1.7; color: var(--ink-soft); }
+  body.no-meaning .meaning { display: none; }
   .note { max-width: 62ch; margin: 0 auto 14px; font-size: .86rem; line-height: 1.65; color: var(--ink-faint); }
   .backlink { color: var(--ink-faint); text-decoration: none; border-bottom: 1px dotted var(--line); }
   .backlink:hover { color: var(--ink); }
@@ -64,6 +73,7 @@
   </div>
   <div class="tools">
     <span id="scriptPick" role="group" aria-label="Script"></span>
+    <button class="tool wide-only" id="btnMeaning" aria-pressed="true" title="Show the English meaning (m)">EN</button>
     <a class="tool wide-only" href="index.html">← All texts</a>
     <button class="tool" id="btnHelp" title="Settings and shortcuts" aria-label="Settings">
       <span aria-hidden="true">⚙</span><span class="lbl">Settings</span>
@@ -92,6 +102,11 @@
 <footer class="foot">
   <p class="foot-om">ॐ शान्तिः शान्तिः शान्तिः</p>
   <p class="note" id="footNote"></p>
+  <p class="note">
+    English translation from SSBPT Prasanthi Nilayam via saiveda.net, given per anuvāka
+    because the Tamil edition numbers only at anuvāka ends, so there is no verse-level
+    key to join the two sources on.
+  </p>
   <p class="note">
     Tamil follows the Vaidika Vignanam edition. Devanāgarī and Roman are transliterated
     from it, and the Vedic svara marks are carried through all three: the stroke above is
@@ -158,6 +173,7 @@
         <dt>Space</dt><dd>Play or pause</dd>
         <dt>← →</dt><dd>Previous or next line</dd>
         <dt>S</dt><dd>Switch script</dd>
+        <dt>M</dt><dd>Show or hide the English meaning</dd>
         <dt>L</dt><dd>Repeat the current line</dd>
         <dt>F</dt><dd>Follow the voice</dd>
         <dt>, .</dt><dd>Nudge the text against the voice</dd>

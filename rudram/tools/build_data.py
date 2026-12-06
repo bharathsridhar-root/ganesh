@@ -6,7 +6,7 @@ TAMIL_SUP, which reads the superscript digits Tamil uses for Sanskrit voiced
 and aspirated consonants. The Vedic svara marks pass through transliteration
 unchanged, so all three scripts stay accented.
 """
-import json
+import json, os
 from indic_transliteration import sanscript
 from indic_transliteration.sanscript import transliterate as tr
 
@@ -18,6 +18,7 @@ def conv(t, scheme):
     try: return tr(t, sanscript.TAMIL_SUP, scheme)
     except Exception: return t
 
+EN = json.load(open("english.json")).get("Namakam", {})
 sections, nwords, ntimed = [], 0, 0
 for a in doc["anuvakas"]:
     lines = []
@@ -39,6 +40,7 @@ for a in doc["anuvakas"]:
                                "dv": "समाप्ति" if a["n"] == 12 else "अनुवाक %d" % a["n"],
                                "ia": "Closing" if a["n"] == 12 else "Anuvāka %d" % a["n"]},
                      "sub": "The closing" if a["n"] == 12 else "Anuvāka %d" % a["n"],
+                     "en": EN.get(str(a["n"])),
                      "lines": lines})
 
 out = {
@@ -49,6 +51,7 @@ out = {
   "scripts": [{"id": "ta", "name": "தமிழ்", "en": "Tamil"},
               {"id": "dv", "name": "देवनागरी", "en": "Devanāgarī"},
               {"id": "ia", "name": "IAST", "en": "Roman"}],
+  "enSource": "Translations SSBPT Prasanthi Nilayam, via saiveda.net",
   "note": ("The recording also holds the opening invocations and the whole Chamakam; "
            "only the Namakam is on this page, and playback begins where it begins."),
   "sections": sections,

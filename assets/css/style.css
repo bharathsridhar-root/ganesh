@@ -439,6 +439,7 @@ body.show-phon .phon { display: block; }
 
 .player {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  max-width: 100vw; overflow-x: hidden;
   padding: 0 clamp(10px, 3vw, 22px) calc(10px + env(safe-area-inset-bottom));
   background: color-mix(in srgb, var(--paper) 97%, transparent);
   backdrop-filter: blur(16px) saturate(1.3);
@@ -461,7 +462,7 @@ body.show-phon .phon { display: block; }
   display: grid; grid-template-columns: auto 1fr auto; align-items: center;
   gap: 16px; padding: 4px 0 6px; min-height: 60px;
 }
-.pg { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.pg { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: wrap; justify-content: center; }
 .pg-mid { flex-direction: column; align-items: center; text-align: center; gap: 1px; overflow: hidden; }
 .now-dev { font-family: var(--dev); font-size: 1.02rem; color: var(--magenta-d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 [data-theme="night"] .now-dev { color: var(--gold); }

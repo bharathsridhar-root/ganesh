@@ -24,10 +24,23 @@ knowing before anyone touches that script:
 vignanam.org itself cannot be fetched from a server: it answers with an AWS WAF
 bot challenge, so the PDF is the source.
 
-## The audio, and why it is still missing
+## The audio
 
-Nothing can be synced without a recording. YouTube is not a source we can take
-it from, so the audio has to be committed here.
+`sri-rudram-namakam.mp3`, 32 min 22 s. It holds more than this PDF: a Ganapati
+invocation and nyasa, then a short passage closing in Santi; the **Namakam from
+2:03 to 22:00**; then the **whole Chamakam** to 32:22. Only the Namakam is
+aligned and shown, because only the Namakam is in the Tamil PDF.
+
+## On the reported three-second lag
+
+Measured against the recording, the timings are right. Decoding the whole file
+with no seeking and transcribing each aligned span back returns the expected
+line at 122s, 809s and 1224s, and those spans shifted three seconds later
+return the *following* line instead. Word starts also already sit on speech
+onsets: pulling them onto the voice with `tighten.py` moved the median word by
+0.00s. The blank boxes where the svara marks should have been made it hard to
+see which word was lit, which is the likeliest explanation; worth retrying at
+0.0s now that they render.
 
 ## Why the chant TTS was ruled out
 
