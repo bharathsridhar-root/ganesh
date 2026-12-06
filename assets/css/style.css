@@ -642,3 +642,9 @@ body.show-phon .phon { display: block; }
   body { padding: 0; background: #fff; }
   .verse { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
 }
+
+/* The lotus under the Vaiṣṇava emblem. */
+.vi-pet-b { fill: #F3B9C9; opacity: .85; }
+.vi-pet-f { fill: #FBD9E2; }
+[data-theme="night"] .vi-pet-b { fill: #C4718C; opacity: .8; }
+[data-theme="night"] .vi-pet-f { fill: #E0A1B5; }

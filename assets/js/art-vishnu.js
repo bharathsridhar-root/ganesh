@@ -56,6 +56,11 @@
         '<stop offset="74%" stop-color="#EBD9C0"/>' +
         '<stop offset="100%" stop-color="#CDB596"/>' +
       '</linearGradient>' +
+      '<linearGradient id="' + id + '-mouth" x1="10%" y1="0%" x2="90%" y2="100%">' +
+        '<stop offset="0%" stop-color="#FDF6E9"/>' +
+        '<stop offset="55%" stop-color="#EBD9BF"/>' +
+        '<stop offset="100%" stop-color="#CBAE8A"/>' +
+      '</linearGradient>' +
       '<radialGradient id="' + id + '-disc" cx="36%" cy="30%" r="76%">' +
         '<stop offset="0%" stop-color="#FFF4D4"/>' +
         '<stop offset="55%" stop-color="#E3B855"/>' +
@@ -105,76 +110,109 @@
       '</g>';
   }
 
-  /* The conch: a curled apex, a swelling body, a flared lip. */
-  function shankha(id, cx, cy, s) {
-    function P(d) { return d.replace(/([-\d.]+) ([-\d.]+)/g, function (m, x, y) {
-      return (cx + parseFloat(x) * s).toFixed(1) + ' ' + (cy + parseFloat(y) * s).toFixed(1); }); }
-    return '<g class="vi-shankha">' +
-      /* body */
-      '<path fill="url(#' + id + '-shell)" stroke="#B89B78" stroke-width="' + (0.9 * s).toFixed(2) + '" d="' +
-        P('M0 -42 C7 -34 10 -22 10 -8 C10 6 14 18 22 27 C28 34 30 40 26 44 ' +
-          'C20 50 6 50 -6 44 C-18 38 -24 26 -24 10 C-24 -8 -16 -28 -4 -40 C-2 -42 -1 -43 0 -42Z') + '"/>' +
-      /* the lip, flared open */
-      '<path fill="#FFFDF6" stroke="#B89B78" stroke-width="' + (0.8 * s).toFixed(2) + '" d="' +
-        P('M26 44 C30 40 28 33 22 27 C28 31 36 36 38 42 C39 47 34 50 26 50 C10 52 -6 49 -14 43 ' +
-          'C-4 48 14 50 26 44Z') + '"/>' +
-      /* the inner spiral */
-      '<path fill="none" stroke="#C7AC8A" stroke-width="' + (0.75 * s).toFixed(2) + '" stroke-linecap="round" d="' +
-        P('M-2 -36 C-12 -24 -17 -8 -16 8 C-15 24 -8 36 4 42') + '"/>' +
-      '<path fill="none" stroke="#D8C2A5" stroke-width="' + (0.6 * s).toFixed(2) + '" stroke-linecap="round" d="' +
-        P('M2 -30 C-5 -18 -9 -4 -8 10 C-7 24 -2 34 8 40') + '"/>' +
-      /* the apex curl */
-      '<path fill="url(#' + id + '-shell)" stroke="#B89B78" stroke-width="' + (0.8 * s).toFixed(2) + '" d="' +
-        P('M0 -42 C-3 -48 -1 -53 4 -53 C9 -53 12 -48 10 -43 C8 -38 10 -36 10 -8 ' +
-          'C8 -22 6 -34 0 -42Z') + '"/>' +
-      /* highlight */
-      '<path fill="#FFFFFF" opacity=".55" d="' +
-        P('M-6 -30 C-13 -18 -17 -4 -16 8 C-19 -6 -15 -22 -8 -32Z') + '"/>' +
-      '</g>';
-  }
-
-  /* The ūrdhva puṇḍra: two pale uprights joined at the foot, with the red centre. */
-  function pundra(id, cx, cy, s) {
-    function P(d) { return d.replace(/([-\d.]+) ([-\d.]+)/g, function (m, x, y) {
-      return (cx + parseFloat(x) * s).toFixed(1) + ' ' + (cy + parseFloat(y) * s).toFixed(1); }); }
-    return '<g class="vi-pundra">' +
-      '<path fill="#FFFDF4" stroke="#E0CBA6" stroke-width="' + (0.7 * s).toFixed(2) + '" d="' +
-        P('M-13 -46 C-19 -22 -20 2 -16 26 C-13 40 -7 46 0 46 C7 46 13 40 16 26 ' +
-          'C20 2 19 -22 13 -46 C9 -40 7 -20 7 2 C7 16 5 26 0 30 C-5 26 -7 16 -7 2 ' +
-          'C-7 -20 -9 -40 -13 -46Z') + '"/>' +
-      '<path fill="#C62B3C" d="' + P('M-3.4 -22 C-5 -4 -5 14 -1.6 30 L1.6 30 C5 14 5 -4 3.4 -22Z') + '"/>' +
-      '</g>';
-  }
-
-  function lotusSeat(id, cx, cy, w) {
-    var out = '', i;
-    for (i = -4; i <= 4; i++) {
-      var dx = i * w * 0.095, lift = Math.abs(i) * w * 0.012, h = w * (0.20 - Math.abs(i) * 0.013);
-      out += '<path fill="url(#' + id + '-gold)" opacity="' + (i % 2 ? '.9' : '1') + '" d="M' +
-        (cx + dx).toFixed(1) + ' ' + (cy + lift).toFixed(1) +
-        ' C' + (cx + dx - w * 0.075).toFixed(1) + ' ' + (cy + lift - h).toFixed(1) +
-        ' ' + (cx + dx + w * 0.075).toFixed(1) + ' ' + (cy + lift - h).toFixed(1) +
-        ' ' + (cx + dx).toFixed(1) + ' ' + (cy + lift).toFixed(1) + 'Z"/>';
+  /* The conch. What makes a shell read as a shell is the spire: a stack of
+   * whorls, each wider than the one above and each with its own edge. So it is
+   * built that way, four tiers down to the body, with the aperture opening at
+   * the foot and the growth ridges wrapping the belly. */
+  function shankha(id, cx, cy, k, tilt) {
+    function P(d) {
+      return d.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (m, x, y) {
+        return (parseFloat(x) * k).toFixed(1) + ' ' + (parseFloat(y) * k).toFixed(1);
+      });
     }
-    return '<g class="vi-seat">' + out +
-      '<ellipse cx="' + cx + '" cy="' + (cy + w * 0.03).toFixed(1) + '" rx="' + (w * 0.48).toFixed(1) +
-        '" ry="' + (w * 0.055).toFixed(1) + '" fill="url(#' + id + '-gold2)"/>' +
+    function line(w, col, d, op) {
+      return '<path fill="none" stroke="' + col + '" stroke-width="' + (w * k).toFixed(2) +
+             '" stroke-linecap="round"' + (op ? ' opacity="' + op + '"' : '') +
+             ' d="' + P(d) + '"/>';
+    }
+    /* one whorl of the spire: a lobe that leans to the right, as a real
+       dextral shell does, with a shaded underside where the next one meets it */
+    function whorl(yTop, yBot, w, lean) {
+      return '<path fill="url(#' + id + '-shell)" stroke="#A3835F" stroke-width="' + (1.15 * k).toFixed(2) +
+        '" stroke-linejoin="round" d="' +
+        P('M' + lean + ',' + yTop +
+          ' C' + (lean + w * 0.75) + ',' + (yTop + (yBot - yTop) * 0.3) +
+          ' ' + w + ',' + (yTop + (yBot - yTop) * 0.65) + ' ' + (w * 0.92) + ',' + yBot +
+          ' C' + (w * 0.3) + ',' + (yBot + (yBot - yTop) * 0.22) +
+          ' ' + (-w * 0.55) + ',' + (yBot + (yBot - yTop) * 0.18) + ' ' + (-w * 0.88) + ',' + yBot +
+          ' C' + (-w * 0.95) + ',' + (yTop + (yBot - yTop) * 0.6) +
+          ' ' + (lean - w * 0.7) + ',' + (yTop + (yBot - yTop) * 0.28) + ' ' + lean + ',' + yTop + 'Z') +
+        '"/>';
+    }
+    return '<g class="vi-shankha" transform="translate(' + cx + ' ' + cy + ') rotate(' + (tilt || 0) + ')">' +
+      '<ellipse cx="0" cy="' + (64 * k).toFixed(1) + '" rx="' + (26 * k).toFixed(1) +
+        '" ry="' + (5.5 * k).toFixed(1) + '" fill="#B08E5E" opacity=".2"/>' +
+      /* the body, from under the spire down to the canal at the foot */
+      '<path fill="url(#' + id + '-shell)" stroke="#A3835F" stroke-width="' + (1.5 * k).toFixed(2) +
+        '" stroke-linejoin="round" d="' +
+        P('M-21,-20 C-26,-4 -29,14 -27,29 C-25,42 -18,52 -7,57 ' +
+          'C1,61 10,60 16,54 C23,47 27,34 27,19 C27,5 24,-9 21,-20 ' +
+          'C12,-15 -11,-15 -21,-20Z') + '"/>' +
+      /* growth ridges across the belly */
+      line(1.0, '#C7A782', 'M-23,-8 C-14,-3 8,-3 19,-9') +
+      line(0.95, '#CFB18D', 'M-26,8 C-16,14 10,14 24,6') +
+      line(0.9, '#D6BA98', 'M-21,24 C-12,31 12,30 26,21') +
+      line(0.85, '#DCC3A4', 'M-8,45 C0,49 12,46 22,38') +
+      /* the aperture: open at the foot, its interior in shadow, bright lip */
+      '<path fill="url(#' + id + '-mouth)" stroke="#B09273" stroke-width="' + (0.9 * k).toFixed(2) +
+        '" stroke-linejoin="round" d="' +
+        P('M-21,24 C-26,33 -26,44 -20,51 C-14,57 -5,58 1,53 C-6,47 -12,38 -16,27 ' +
+          'C-18,22 -20,21 -21,24Z') + '"/>' +
+      '<path fill="#8E7050" opacity=".4" d="' +
+        P('M-19,30 C-22,37 -21,45 -17,49 C-13,53 -7,53 -3,50 C-9,45 -14,38 -17,30 ' +
+          'C-18,27 -19,27 -19,30Z') + '"/>' +
+      line(1.5, '#FFFDF6', 'M-21,24 C-16,34 -9,45 1,53') +
+      /* the spire: four whorls, each wider than the one above */
+      whorl(-70, -60, 6, 1.5) +
+      whorl(-62, -50, 10, 1.2) +
+      whorl(-52, -37, 15, 0.8) +
+      whorl(-40, -18, 22, 0.4) +
+      /* the seams between whorls, which is what the eye reads as a spiral */
+      line(1.0, '#B59168', 'M-5,-59 C-1,-57 4,-57 7,-59', '.9') +
+      line(1.0, '#B59168', 'M-9,-49 C-3,-46 5,-46 11,-49', '.9') +
+      line(1.0, '#B59168', 'M-14,-36 C-6,-32 7,-32 16,-37', '.9') +
+      /* highlight down the lit shoulder */
+      '<path fill="#FFFFFF" opacity=".45" d="' +
+        P('M-17,-14 C-23,2 -26,20 -24,35 C-28,19 -25,-2 -20,-15Z') + '"/>' +
+      '<path fill="#FFFFFF" opacity=".35" d="' +
+        P('M-11,-44 C-15,-38 -16,-32 -15,-27 C-18,-33 -16,-40 -13,-45Z') + '"/>' +
+      '</g>';
+  }
+
+  /* An open lotus: a back row of petals, a front row, and the seed cup. */
+  function lotusSeat(id, cx, cy, w) {
+    function petal(ang, len, wide, cls) {
+      var a = ang * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+      var px = -sa * wide, py = ca * wide;
+      return '<path class="' + cls + '" d="M' + cx.toFixed(1) + ' ' + cy.toFixed(1) +
+        ' C' + (cx + ca * len * 0.35 + px).toFixed(1) + ' ' + (cy + sa * len * 0.35 + py).toFixed(1) +
+        ' ' + (cx + ca * len * 0.8 + px * 0.55).toFixed(1) + ' ' + (cy + sa * len * 0.8 + py * 0.55).toFixed(1) +
+        ' ' + (cx + ca * len).toFixed(1) + ' ' + (cy + sa * len).toFixed(1) +
+        ' C' + (cx + ca * len * 0.8 - px * 0.55).toFixed(1) + ' ' + (cy + sa * len * 0.8 - py * 0.55).toFixed(1) +
+        ' ' + (cx + ca * len * 0.35 - px).toFixed(1) + ' ' + (cy + sa * len * 0.35 - py).toFixed(1) +
+        ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + 'Z"/>';
+    }
+    var back = '', front = '', i;
+    for (i = 0; i < 9; i++) back  += petal(188 + i * 20.5, w * 0.50, w * 0.085, 'vi-pet-b');
+    for (i = 0; i < 8; i++) front += petal(196 + i * 21,   w * 0.37, w * 0.075, 'vi-pet-f');
+    return '<g class="vi-lotus">' + back + front +
+      '<ellipse cx="' + cx + '" cy="' + (cy + w * 0.012).toFixed(1) + '" rx="' + (w * 0.085).toFixed(1) +
+        '" ry="' + (w * 0.045).toFixed(1) + '" fill="url(#' + id + '-gold)"/>' +
       '</g>';
   }
 
   function heroEmblem() {
     var id = 'vi';
     return '<svg class="art art-hero" viewBox="0 0 300 390" role="img" ' +
-      'aria-label="The conch, the discus and the ūrdhva puṇḍra of Viṣṇu, upon a lotus">' +
+      'aria-label="The conch and the discus of Viṣṇu, above an open lotus">' +
       defs(id) +
       '<circle cx="150" cy="172" r="140" fill="url(#vi-halo)"/>' +
       '<g class="ring-outer">' + petalRing(24, 150, 172, 132, 154, 11, 'p-outer') + '</g>' +
       '<g class="ring-mid">' + petalRing(16, 150, 172, 108, 132, 13, 'p-mid') + '</g>' +
       '<g class="ring-beads">' + beadRing(30, 150, 172, 102, 2.1, 'bead') + '</g>' +
-      shankha(id, 86, 168, 1.18) +
-      chakra(id, 214, 166, 50) +
-      pundra(id, 150, 160, 1.22) +
-      lotusSeat(id, 150, 268, 170) +
+      lotusSeat(id, 150, 302, 182) +
+      shankha(id, 99, 176, 0.98, -8) +
+      chakra(id, 202, 176, 49) +
       '</svg>';
   }
 
