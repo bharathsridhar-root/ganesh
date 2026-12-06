@@ -14,15 +14,18 @@ frontend:
       commands:
         - node tools/validate.mjs
         - node -e "require('./assets/data/rudram.js')"
+        - node -e "require('./assets/data/vishnu.js')"
   artifacts:
     baseDirectory: /
     files:
       - index.html
       - ganesha.html
       - rudram.html
+      - vishnu.html
       - assets/**/*
       - '*.mp3'
       - rudram/*.mp3
+      - vishnu/*.mp3
   cache:
     paths: []
 customHeaders:

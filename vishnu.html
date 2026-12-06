@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="sa" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viṣṇu Sahasranāma</title>
+<meta name="description" content="The thousand names of Viṣṇu in Devanāgarī or Roman, every word lighting up as it is chanted.">
+<meta name="theme-color" content="#7B1341">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' x='50' font-size='78' text-anchor='middle'%3E%F0%9F%AA%B7%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Gentium+Book+Plus:ital@0;1&family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* One reading face per script. */
+  body[data-script="dv"] .body { font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", serif; line-height: 2.1; }
+  body[data-script="ia"] .body { font-family: "Gentium Book Plus", Georgia, serif; line-height: 1.95; }
+  /* A single sandhi-joined word can be wider than a phone, so let one break
+     rather than push the page sideways. */
+  .body { font-size: calc(1.4rem * var(--fs)); overflow-wrap: anywhere; word-break: break-word; }
+  @media (max-width: 620px) { .body { font-size: calc(1.2rem * var(--fs)); } }
+  .rline { grid-template-columns: 1fr; }
+
+  /* Vedic svara marks, drawn rather than typeset. The marks live in the
+     Devanagari block, so a Tamil or Roman font has no glyph and prints a blank
+     box; the engine lifts each mark onto its grapheme and CSS strokes it. */
+  .g { position: relative; }
+  .g.sv-dn { box-shadow: inset 0 -0.085em 0 0 currentColor; }
+  .g.sv-up::after, .g.sv-up2::after, .g.sv-up2::before {
+    content: ""; position: absolute; bottom: 1.02em;
+    width: .075em; height: .3em; background: currentColor; border-radius: .04em;
+  }
+  .g.sv-up::after  { left: 50%; transform: translateX(-50%); }
+  .g.sv-up2::after { left: 50%; transform: translateX(.06em); }
+  .g.sv-up2::before{ left: 50%; transform: translateX(-.19em); }
+
+  .w { cursor: pointer; border-radius: 5px; padding: .04em .1em; transition: background .1s linear, color .1s linear; }
+  .w.punct { cursor: default; opacity: .4; }
+  .w.lit { background: var(--marigold); color: #3A0F29; }
+  [data-theme="night"] .w.lit { color: #26060F; }
+
+  #scriptPick { display: flex; gap: 4px; }
+  #scriptPick .tool { font-size: .78rem; padding: 7px 11px; }
+  .now-line { font-size: .95rem; color: var(--magenta-d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  [data-theme="night"] .now-line { color: var(--gold); }
+  body[data-script="dv"] .now-line { font-family: "Tiro Devanagari Sanskrit", serif; }
+  .meaning { max-width: 760px; margin: 0 auto 18px; padding: 15px 20px;
+             border-radius: 14px; background: var(--active); border: 1px solid var(--line-soft); }
+  .meaning h4 { margin: 0 0 6px; font-size: .64rem; letter-spacing: .16em; text-transform: uppercase;
+                color: var(--ink-faint); font-weight: 600; }
+  .meaning p { margin: 0; font-size: .92rem; line-height: 1.7; color: var(--ink-soft); }
+  body.no-meaning .meaning { display: none; }
+  .note { max-width: 62ch; margin: 0 auto 14px; font-size: .86rem; line-height: 1.65; color: var(--ink-faint); }
+  .backlink { color: var(--ink-faint); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .backlink:hover { color: var(--ink); }
+  @media (max-width: 760px) { #scriptPick .tool { padding: 8px 9px; font-size: .74rem; } }
+</style>
+</head>
+<body data-script="dv">
+
+<a class="skip" href="#text">Skip to the text</a>
+<div class="torana" id="torana" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+    <span class="brand-text">
+      <b id="title">विष्णुसहस्रनाम</b>
+      <i>Viṣṇu Sahasranāma</i>
+    </span>
+  </div>
+  <div class="tools">
+    <span id="scriptPick" role="group" aria-label="Script"></span>
+    <button class="tool wide-only" id="btnMeaning" aria-pressed="true" title="Show the English meaning (m)">EN</button>
+    <a class="tool wide-only" href="index.html">← All texts</a>
+    <button class="tool" id="btnHelp" title="Settings and shortcuts" aria-label="Settings">
+      <span aria-hidden="true">⚙</span><span class="lbl">Settings</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="hero-eyebrow">ॐ नमो भगवते वासुदेवाय</p>
+    <h1>Viṣṇu<br><span>Sahasranāma</span></h1>
+    <p class="hero-sub">The thousand names of Viṣṇu, from the Anuśāsana Parva of the
+       Mahābhārata, with every word lighting up at the moment it is chanted.</p>
+    <div class="hero-actions">
+      <button class="cta" id="btnBegin"><span class="cta-icon" aria-hidden="true">▶</span> Begin the recitation</button>
+      <button class="ghost" id="btnRead">Just read the text</button>
+    </div>
+    <p class="hero-meta" id="heroMeta"></p>
+  </div>
+</section>
+
+<nav class="rail" id="rail" aria-label="Jump to a part of the stotram"></nav>
+<main id="text" class="text"></main>
+
+<footer class="foot">
+  <p class="foot-om">ॐ शान्तिः शान्तिः शान्तिः</p>
+  <p class="note" id="footNote"></p>
+  <p class="note">
+    Text and English translation from Swami Krishnananda of the Divine Life Society,
+    Rishikesh. The meaning is given under each verse, as that edition sets it out.
+  </p>
+  <p class="note">
+    The recitation is by Sooryagayathri, produced by Kuldeep M Pai, taken from the
+    Internet Archive under a Public Domain Mark. Each word was placed against her voice
+    by forced alignment, then pulled onto the nearest onset of speech.
+  </p>
+  <p class="foot-small"><a class="backlink" href="index.html">← All texts</a></p>
+</footer>
+
+<div class="player" id="player" hidden>
+  <audio id="audio" preload="metadata"></audio>
+  <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuenow="0">
+    <div class="seek-track"><div class="seek-fill" id="seekFill"></div></div>
+    <div class="seek-marks" id="seekMarks" aria-hidden="true"></div>
+    <div class="seek-head" id="seekHead" aria-hidden="true"></div>
+  </div>
+  <div class="player-row">
+    <div class="pg pg-left">
+      <button class="pbtn" id="btnPrev" title="Previous line (←)" aria-label="Previous line">⏮</button>
+      <button class="pbtn play" id="btnPlay" title="Play or pause (space)" aria-label="Play">▶</button>
+      <button class="pbtn" id="btnNext" title="Next line (→)" aria-label="Next line">⏭</button>
+      <span class="time"><b id="tNow">0:00</b><i>/</i><span id="tAll">0:00</span></span>
+    </div>
+    <div class="pg pg-mid" aria-live="polite"><span class="now-line" id="nowLine"></span></div>
+    <div class="pg pg-right">
+      <button class="pbtn wide" id="btnLoop" aria-pressed="false" title="Repeat this line (l)"><span aria-hidden="true">↻</span><span class="lbl">Repeat</span></button>
+      <button class="pbtn wide" id="btnFollow" aria-pressed="true" title="Follow the voice (f)"><span aria-hidden="true">⇕</span><span class="lbl">Follow</span></button>
+      <span class="nudge" role="group" aria-label="Sync offset">
+        <button class="pbtn sm" id="btnEarlier" title="Shift the text earlier (,)">−</button>
+        <button class="pbtn sm val" id="btnOffset" title="Sync offset, click to reset">0.0s</button>
+        <button class="pbtn sm" id="btnLater" title="Shift the text later (.)">+</button>
+      </span>
+      <label class="rate"><span class="sr">Speed</span>
+        <select id="rate">
+          <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+          <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</div>
+
+<button class="resume" id="btnResume" hidden>↓ Back to the voice</button>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Settings and shortcuts">
+    <button class="sheet-x" id="btnCloseSheet" aria-label="Close">✕</button>
+    <h2>Reciting along</h2>
+    <p class="sheet-lead">Press play and each word lights up as it is chanted. Tap any line to
+       send the recording there, and use − / + beside the clock if the text runs ahead of the voice.</p>
+    <section class="set">
+      <h3>Reading</h3>
+      <div class="set-row"><span class="set-label">Text size</span>
+        <span class="tool-group">
+          <button class="tool sq" id="sSmaller" aria-label="Smaller">−</button>
+          <b class="set-val" id="sFs">100%</b>
+          <button class="tool sq" id="sBigger" aria-label="Larger">+</button>
+        </span></div>
+      <div class="set-row"><span class="set-label">Colours</span>
+        <button class="tool" id="sTheme">Daytime</button></div>
+    </section>
+    <section class="set keys-section">
+      <h3>Keys</h3>
+      <dl class="keys">
+        <dt>Space</dt><dd>Play or pause</dd>
+        <dt>← →</dt><dd>Previous or next line</dd>
+        <dt>S</dt><dd>Switch script</dd>
+        <dt>M</dt><dd>Show or hide the English meaning</dd>
+        <dt>L</dt><dd>Repeat the current line</dd>
+        <dt>F</dt><dd>Follow the voice</dd>
+        <dt>, .</dt><dd>Nudge the text against the voice</dd>
+        <dt>+ −</dt><dd>Text size</dd>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<script src="assets/data/vishnu.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/art-vishnu.js"></script>
+<script src="assets/js/engine.js"></script>
+<script>
+  document.getElementById('heroArt').innerHTML = window.VI_ART.heroEmblem();
+  document.getElementById('brandMark').innerHTML = window.VI_ART.mark();
+  document.getElementById('torana').innerHTML = window.GA_ART.torana(window.innerWidth < 620 ? 9 : 17);
+  var app = window.Engine.mount({ data: window.TEXT_VISHNU });
+  document.getElementById('footNote').textContent = window.TEXT_VISHNU.note || '';
+  document.getElementById('heroMeta').textContent =
+    '1000 names · ' + app.lines.length + ' lines · ' + app.words.length + ' words timed to the voice';
+</script>
+</body>
+</html>

@@ -12,6 +12,9 @@
  *   { id, title:{<script>:str}, subtitle, audio, note,
  *     scripts: [{id, name, en}],
  *     sections: [{ id, label:{<script>:str}, title:{<script>:str}, sub,
+ *       en (a meaning panel after the heading),
+ *       lines: [{ ..., en (a meaning panel after this line, which also
+ *                 ends the verse card, so verse-level meanings work) }],
  *                  lines: [{ id, t:[start,end]|null,
  *                            w: [{ <script>:str, t:[start,end]|null }] }] }] }
  *
@@ -130,8 +133,15 @@
           card.appendChild(row);
           line.node = row; line.card = card; line.index = lines.length;
           lines.push(line);
+          if (line.en) {
+            var lm = el('div', 'meaning');
+            lm.appendChild(el('p', null, line.en));
+            card.appendChild(lm);
+            main.appendChild(card);
+            card = el('article', 'verse');
+          }
         });
-        main.appendChild(card);
+        if (card.childNodes.length) { main.appendChild(card); }
 
         var pill = el('button', 'pill scripted');
         pill._src = sec.label;

@@ -34,6 +34,7 @@ Three files, and no change to the engine.
       lines: [{
         id: "a1.1",
         t: [122.45, 129.6],             // line span, or null
+        en: "The meaning of this verse, if the edition gives one per verse.",
         w: [{ ta: "ஓம்", dv: "ओम्", t: [122.45, 123.1] },
             { ta: "॥",  dv: "॥",  t: null }]   // punctuation: shown, never lit
       }]
@@ -45,6 +46,13 @@ Three files, and no change to the engine.
 
 Only `w[].<script>` and `audio` are required. Anything with `t: null` is shown
 but never highlighted, which is how punctuation and unaligned passages behave.
+
+A meaning can hang off either level. `section.en` prints a panel under the
+section heading, which is what the Rudram does because its Tamil edition only
+numbers at anuvāka ends. `line.en` prints a panel under that line and closes
+the verse card there, which is what the Viṣṇu Sahasranāma does because the
+Krishnananda edition translates verse by verse. Use whichever the source
+gives you; a text can use both.
 
 **2. `<text>.html`** — copy `rudram.html`. The engine looks up a fixed set of
 element ids (`text`, `rail`, `audio`, `player`, `seek`, `seekFill`, `seekHead`,
@@ -81,6 +89,7 @@ For the Rudram these are measured, not estimated. See `rudram/NOTES.md` and
 | forced-align words to audio | `align_rudram.py` |
 | pull word starts onto the voice | `tighten.py` |
 | English per anuvāka | `extract_en.py` |
+| the same, for a PDF with Devanāgarī, IAST and English per verse | `vishnu/tools/vs_extract.py` |
 | assemble the data file | `build_data.py` |
 
 Where no acoustic model exists for a text, line-level taps plus
