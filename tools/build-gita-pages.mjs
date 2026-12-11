@@ -177,9 +177,6 @@ const index = `<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500&family=Tiro+Devanagari+Sanskrit&family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
-<style>
-  .card h2.ta { font-family: "Noto Serif Tamil", serif; }
-</style>
 </head>
 <body data-script="ta">
 
@@ -193,16 +190,16 @@ const index = `<!doctype html>
   <div class="tools"><a class="tool" href="../index.html">← All texts</a></div>
 </header>
 
-<main class="chooser">
-  <section class="chooser-head">
-    <div class="chooser-art" id="chooserArt" aria-hidden="true"></div>
+<main class="pick">
+  <div class="pick-head">
+    <div class="pick-art" id="chooserArt" aria-hidden="true"></div>
     <h1>Bhagavad Gītā</h1>
     <p>The eighteen chapters, ${chapters.reduce((a, c) => a + c.verses, 0)} verses, recited
        in Sanskrit, with the text in Tamil, Devanāgarī or Roman and the English of
        Swami Sivananda under every verse.</p>
-  </section>
+  </div>
 
-  <div class="cards cards-18">
+  <div class="cards">
 ${chapters.map(card).join('\n\n')}
   </div>
 </main>
