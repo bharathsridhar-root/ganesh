@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ta" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gunatraya Vibhaga Yoga · Bhagavad Gītā 14</title>
+<meta name="description" content="Chapter 14 of the Bhagavad Gītā, Gunatraya Vibhaga Yoga, in Tamil, Devanāgarī or Roman, every word lighting up as it is chanted.">
+<meta name="theme-color" content="#7B1341">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' x='50' font-size='78' text-anchor='middle'%3E%F0%9F%AA%B6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500&family=Tiro+Devanagari+Sanskrit&family=Gentium+Book+Plus:ital@0;1&family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  body[data-script="ta"] .body { font-family: "Noto Serif Tamil", "Tiro Devanagari Sanskrit", serif; line-height: 2.15; }
+  body[data-script="dv"] .body { font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", serif; line-height: 2.1; }
+  body[data-script="ia"] .body { font-family: "Gentium Book Plus", Georgia, serif; line-height: 1.95; }
+  body[data-script="ta"] .now-line { font-family: "Noto Serif Tamil", "Tiro Devanagari Sanskrit", serif; }
+  body[data-script="dv"] .now-line { font-family: "Tiro Devanagari Sanskrit", serif; }
+  .chapter-no { font-family: "Marcellus", serif; letter-spacing: .14em; text-transform: uppercase;
+                font-size: .78rem; color: var(--magenta-d); }
+  [data-theme="night"] .chapter-no { color: var(--gold); }
+</style>
+</head>
+<body data-script="ta">
+
+<a class="skip" href="#text">Skip to the text</a>
+<div class="torana" id="torana" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+    <span class="brand-text">
+      <b id="title">गुणत्रयविभागयोग</b>
+      <i>Gītā 14 · Gunatraya Vibhaga Yoga</i>
+    </span>
+  </div>
+  <div class="tools">
+    <span id="scriptPick" role="group" aria-label="Script"></span>
+    <button class="tool wide-only" id="btnMeaning" aria-pressed="true" title="Show the English meaning (m)">EN</button>
+    <a class="tool wide-only" href="13.html">← 13</a><a class="tool wide-only" href="15.html">15 →</a>
+    <a class="tool wide-only" href="index.html">All 18</a>
+    <button class="tool" id="btnHelp" title="Settings and shortcuts" aria-label="Settings">
+      <span aria-hidden="true">⚙</span><span class="lbl">Settings</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="chapter-no">Chapter 14 of 18</p>
+    <p class="hero-eyebrow">गुणत्रयविभागयोग</p>
+    <h1>Gunatraya Vibhaga<br><span>Yoga</span></h1>
+    <p class="hero-sub">Chapter 14 of the Bhagavad Gītā: Yoga through Understanding the Three Modes of Material Nature. 27 verses, in Tamil, Devanāgarī or
+       Roman, with every word lighting up at the moment it is chanted.</p>
+    <div class="hero-actions">
+      <button class="cta" id="btnBegin"><span class="cta-icon" aria-hidden="true">▶</span> Begin the recitation</button>
+      <button class="ghost" id="btnRead">Just read the text</button>
+    </div>
+    <p class="hero-meta" id="heroMeta"></p>
+  </div>
+</section>
+
+<nav class="rail" id="rail" aria-label="Jump to a group of verses"></nav>
+<main id="text" class="text"></main>
+
+<footer class="foot">
+  <p class="foot-om">ॐ शान्तिः शान्तिः शान्तिः</p>
+  <p class="note" id="footNote"></p>
+  <p class="note">
+    The Tamil is the same Sanskrit in Tamil letters, transliterated from the Devanāgarī
+    so that every word still lines up with the voice. A raised digit marks the second,
+    third and fourth consonant of a series, as Tamil-script Sanskrit always has.
+  </p>
+  <p class="foot-small">
+    <a class="backlink" href="index.html">← All 18 chapters</a> ·
+    <a class="backlink" href="../index.html">All texts</a>
+  </p>
+</footer>
+
+<div class="player" id="player" hidden>
+  <audio id="audio" preload="metadata"></audio>
+  <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuenow="0">
+    <div class="seek-track"><div class="seek-fill" id="seekFill"></div></div>
+    <div class="seek-marks" id="seekMarks" aria-hidden="true"></div>
+    <div class="seek-head" id="seekHead" aria-hidden="true"></div>
+  </div>
+  <div class="player-row">
+    <div class="pg pg-left">
+      <button class="pbtn" id="btnPrev" title="Previous line (←)" aria-label="Previous line">⏮</button>
+      <button class="pbtn play" id="btnPlay" title="Play or pause (space)" aria-label="Play">▶</button>
+      <button class="pbtn" id="btnNext" title="Next line (→)" aria-label="Next line">⏭</button>
+      <span class="time"><b id="tNow">0:00</b><i>/</i><span id="tAll">0:00</span></span>
+    </div>
+    <div class="pg pg-mid" aria-live="polite"><span class="now-line" id="nowLine"></span></div>
+    <div class="pg pg-right">
+      <button class="pbtn wide" id="btnLoop" aria-pressed="false" title="Repeat this line (l)"><span aria-hidden="true">↻</span><span class="lbl">Repeat</span></button>
+      <button class="pbtn wide" id="btnFollow" aria-pressed="true" title="Follow the voice (f)"><span aria-hidden="true">⇕</span><span class="lbl">Follow</span></button>
+      <span class="nudge" role="group" aria-label="Sync offset">
+        <button class="pbtn sm" id="btnEarlier" title="Shift the text earlier (,)">−</button>
+        <button class="pbtn sm val" id="btnOffset" title="Sync offset, click to reset">0.0s</button>
+        <button class="pbtn sm" id="btnLater" title="Shift the text later (.)">+</button>
+      </span>
+      <label class="rate"><span class="sr">Speed</span>
+        <select id="rate">
+          <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
+          <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</div>
+
+<button class="resume" id="btnResume" hidden>↓ Back to the voice</button>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Settings and shortcuts">
+    <button class="sheet-x" id="btnCloseSheet" aria-label="Close">✕</button>
+    <h2>Reciting along</h2>
+    <p class="sheet-lead">Press play and each word lights up as it is chanted. Tap any line to
+       send the recording there, and use − / + beside the clock if the text runs ahead of the voice.</p>
+    <section class="set">
+      <h3>Reading</h3>
+      <div class="set-row"><span class="set-label">Text size</span>
+        <span class="tool-group">
+          <button class="tool sq" id="sSmaller" aria-label="Smaller">−</button>
+          <b class="set-val" id="sFs">100%</b>
+          <button class="tool sq" id="sBigger" aria-label="Larger">+</button>
+        </span></div>
+      <div class="set-row"><span class="set-label">Colours</span>
+        <button class="tool" id="sTheme">Daytime</button></div>
+    </section>
+    <section class="set keys-section">
+      <h3>Keys</h3>
+      <dl class="keys">
+        <dt>Space</dt><dd>Play or pause</dd>
+        <dt>← →</dt><dd>Previous or next line</dd>
+        <dt>S</dt><dd>Switch script</dd>
+        <dt>M</dt><dd>Show or hide the English meaning</dd>
+        <dt>L</dt><dd>Repeat the current line</dd>
+        <dt>F</dt><dd>Follow the voice</dd>
+        <dt>, .</dt><dd>Nudge the text against the voice</dd>
+        <dt>+ −</dt><dd>Text size</dd>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<script src="../assets/data/gita/14.js"></script>
+<script src="../assets/js/art.js"></script>
+<script src="../assets/js/art-gita.js"></script>
+<script src="../assets/js/engine.js"></script>
+<script>
+  document.getElementById('heroArt').innerHTML = window.GI_ART.heroEmblem();
+  document.getElementById('brandMark').innerHTML = window.GI_ART.mark();
+  document.getElementById('torana').innerHTML = window.GA_ART.torana(window.innerWidth < 620 ? 9 : 17);
+  var app = window.Engine.mount({ data: window.TEXT_GITA_14 });
+  document.getElementById('footNote').textContent = window.TEXT_GITA_14.note || '';
+  document.getElementById('heroMeta').textContent =
+    '27 verses · ' + app.lines.length + ' lines · ' +
+    (app.words.length ? app.words.length + ' words timed to the voice' : 'timings to come');
+</script>
+</body>
+</html>

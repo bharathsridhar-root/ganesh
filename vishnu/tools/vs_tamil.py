@@ -23,7 +23,8 @@ It also spells avagraha as (அ) and the verse numbers in Tamil digits, neither 
 which a reader expects; avagraha becomes an apostrophe and the numbers Arabic.
 prapatti's own avagraha is U+0CBD, a Kannada letter a Tamil font has no glyph
 for, which is the blank-box problem over again, so it is not copied. The daṇḍas
-come back as । and ॥ to match the Devanāgarī and prapatti alike.
+come back as । and ॥ to match the Devanāgarī and prapatti alike, except for a
+full stop between digits, which is the dot of a verse number like ॥1.2॥.
 
 It also spells avagraha as (அ) and the verse numbers in Tamil digits, neither of
 which a reader expects; avagraha becomes an apostrophe and the numbers Arabic.
@@ -41,7 +42,8 @@ SUP   = '²³¹⁰⁴⁵⁶⁷⁸⁹'
 SIGN  = 'ா-்ௗ'
 SWAP  = re.compile('([' + SUP + '])([' + SIGN + '])')
 ANUSV = re.compile('ம்²')
-TAMIL_DIGITS = {0x0be6 + i: str(i) for i in range(10)}          # ம் + superscript two
+TAMIL_DIGITS = {0x0be6 + i: str(i) for i in range(10)}
+DANDA = re.compile(r'(?<![0-9])\.(?![0-9])')          # ம் + superscript two
 
 def to_tamil(dv):
     t = tr(dv, sanscript.DEVANAGARI, sanscript.TAMIL_SUP)
@@ -51,7 +53,8 @@ def to_tamil(dv):
     t = ANUSV.sub('ம்', t)
     t = t.replace('ஃ', ':').replace('(அ)', "'")
     t = t.translate(TAMIL_DIGITS)
-    return t.replace('..', '\u0965').replace('.', '\u0964')
+    t = t.replace('..', '\u0965')
+    return DANDA.sub('\u0964', t)   # not the dot inside a verse number
 
 if __name__ == "__main__":
     import json
