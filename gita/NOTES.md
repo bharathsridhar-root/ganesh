@@ -66,3 +66,30 @@ node tools/build-gita-pages.mjs               # -> gita/NN.html and gita/index.h
 
 `gita_probe.py` transcribes a few windows of one chapter so you can see what the
 recording actually contains before trusting an alignment.
+
+## How well it aligned
+
+| ch | words | median score | below -2 | ch | words | median score | below -2 |
+|---|---|---|---|---|---|---|---|
+| 1 | 412 | -0.04 | 4.4% | 10 | 396 | -0.03 | 0.0% |
+| 2 | 691 | -0.06 | 12.6% | 11 | 640 | -0.04 | 0.0% |
+| 3 | 384 | -0.04 | 0.3% | 12 | 186 | -0.04 | 1.1% |
+| 4 | 380 | -0.03 | 0.5% | 13 | 296 | -0.03 | 3.7% |
+| 5 | 261 | -0.03 | 0.0% | 14 | 242 | -0.03 | 0.0% |
+| 6 | 420 | -0.03 | 0.2% | 15 | 189 | -0.03 | 0.0% |
+| 7 | 293 | -0.03 | 0.7% | 16 | 197 | -0.05 | 11.2% |
+| 8 | 273 | -0.03 | 0.0% | 17 | 252 | -0.03 | 3.6% |
+| 9 | 332 | -0.03 | 0.3% | 18 | 745 | -0.03 | 0.1% |
+
+6589 words carry a timing. The 702 that do not are the verse numbers, one per
+verse, which are shown but never lit.
+
+Chapters 2 and 16 have more low-scoring words than the rest. `tools/gita_verify.py`
+cuts windows out of those two and greedy-decodes each separately: the timings
+match what is heard at every probe, and the differences are the model mishearing
+(तीजः for तेजः), not the alignment drifting. The low scores are passages where
+the recording is quieter or quicker, not places where the highlight is wrong.
+
+Seeking was measured the way `rudram/NOTES.md` describes, by tapping the playing
+audio and correlating it against the file: chapter 1 came back -0.02 s, -0.02 s,
+0.00 s and chapter 18 -0.02 s, -0.04 s, +0.02 s, so no offset is needed.
